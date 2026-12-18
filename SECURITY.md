@@ -1,21 +1,20 @@
-# Security Policy
+# 보안 정책
 
-## Supported Versions
+## 지원 버전
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+`main` 브랜치(GitHub Pages에 배포된 버전)만 보안 수정을 받아요.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## 취약점 제보
 
-## Reporting a Vulnerability
+보안 문제를 발견하면 공개 이슈 대신 GitHub의 **Security → Report a vulnerability**(비공개 제보)로 알려 주세요. 재현 방법과 영향 범위를 함께 적어 주시면 빠르게 확인할게요.
 
-Use this section to tell people how to report a vulnerability.
+## 보안 설계 요약
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- **인증**: Supabase Auth(아이디 → 내부 이메일 변환). 가입 시 비밀번호는 8자 이상이고, 숫자로만 된 비밀번호는 쓸 수 없어요.
+- **권한**: 모든 테이블에 RLS를 적용했어요. 여행은 만든 사람과 초대 링크(`join_secret`)로 참여한 멤버만 읽고 쓸 수 있어요. 앱에서는 `data`, `updated_at` 컬럼만 수정할 수 있어서 소유자를 바꾸는 식의 가로채기를 막아요.
+- **XSS 방어**: 함께 편집하는 사람이 서버 데이터를 직접 조작하는 경우도 막아요.
+  - 링크는 `http`/`https`만 허용
+  - 첨부는 이미지·PDF data URL 형식만 허용
+  - 태그 색은 `#RRGGBB` 형식만 허용
+  - 나머지 텍스트는 모두 이스케이프
+- **공개 키**: Supabase anon 키와 Google Maps 브라우저 키는 원래 공개되는 키예요. Maps 키는 반드시 HTTP 리퍼러 제한과 API 제한을 걸어 두세요.
