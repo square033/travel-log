@@ -21,14 +21,10 @@ let S=defaultState();
 let curDay=0, curDocCat='전체', curShopSeg='items', curExpWho='all';
 
 /* ===== Supabase 설정 =====
-   DB 스키마와 보안 정책은 supabase/schema.sql 에 있어요.
-   1) supabase.com 프로젝트 → SQL Editor에서 supabase/schema.sql 실행
-      (이미 운영 중이면 supabase/migrations/001_security.sql 만 실행)
-   2) Authentication → Sign In / Providers → Email 에서
-      "Confirm email" 끄기 (아이디 로그인이라 인증메일이 필요 없어요)
-   3) Settings → API 에서 아래 두 값 붙여넣기 (anon 키는 공개돼도 되는 키예요. 보안은 RLS가 맡아요) */
-const SUPABASE_URL = 'https://hmodjglzhubvvqlygdfl.supabase.co';      // 예: https://abcd.supabase.co
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhtb2RqZ2x6aHVidnZxbHlnZGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNTA3MDksImV4cCI6MjEwMjYyNjcwOX0.9-bmgGi5ECizgIgRmujCudjkXh4_mA5zEslvisnd_EE'; 
+   DB 스키마와 보안 정책은 supabase/schema.sql 에 있어요. */
+   
+const SUPABASE_URL = 'https://vdfnisnaqxbbfowzgabu.supabase.co';      // 예: https://abcd.supabase.co
+const SUPABASE_KEY = 'sb_publishable_3Sll84fs4OumieSb2FYhxQ_CAVjMsnc'; 
 
 const cloudOn = ()=>SUPABASE_URL.startsWith('http') && SUPABASE_KEY.length>20;
 /* 아이디 → 내부 이메일.
