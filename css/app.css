@@ -218,7 +218,7 @@ body.mapmode .daychips{padding-top:2px}
   mask-image:linear-gradient(to right,#000 88%,transparent);-webkit-mask-image:linear-gradient(to right,#000 88%,transparent)}
 .doc-tabs.float .dchip{padding:6px 11px;font-size:12px;background:rgba(255,255,255,.94);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 4px rgba(2,32,71,.14)}
-.doc-tabs.float .dchip.on{color:#fff}
+.doc-tabs.float .dchip.on{background:var(--g900);color:#fff}
 .doc-tabs::-webkit-scrollbar{display:none}
 
 /* ---------- bottom sheet ---------- */
