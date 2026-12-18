@@ -227,6 +227,12 @@ async function openTrip(){
   if(cloudOn()){
     try{
       const r=await api('/rest/v1/trips?code=eq.'+encodeURIComponent(CODE)+'&select=code');
+      /* 로그인이 만료됐거나(다른 Supabase 프로젝트의 옛 토큰 등) 갱신에 실패하면 로그인 화면에 머물러요 */
+      if(r.status===401||!session||!session.access_token){
+        clearSession(); showGate('#authGate');
+        toast('다시 로그인해 주세요');
+        return;
+      }
       const rows=await r.json();
       if(r.ok&&(!Array.isArray(rows)||!rows.length)){
         try{ localStorage.removeItem(lastKey()); }catch(e){}
@@ -292,7 +298,10 @@ async function load(){
   try{
     if(cloudOn()){
       const r=await api('/rest/v1/trips?code=eq.'+encodeURIComponent(CODE)+'&select=data');
-      if(!r.ok) throw new Error('http '+r.status);
+      if(!r.ok){
+        const j=await r.json().catch(()=>({}));
+        throw new Error(r.status===401?'auth':(j.code==='42501'?'perm':'http '+r.status));
+      }
       const rows=await r.json();
       if(!Array.isArray(rows)||!rows[0]) throw new Error('not found');
       S=normalize(rows[0].data);
@@ -307,7 +316,10 @@ async function load(){
     loadOK=true;
   }catch(e){
     S=defaultState();base=null;
-    setSync('err','불러오기 실패 — 연결되면 다시 시도해요');
+    /* 원인을 화면에 구분해서 보여줘요 */
+    const why={auth:'로그인이 필요해요',perm:'DB 권한 설정이 필요해요 (SQL 실행)','not found':'여행을 찾을 수 없어요'}[e.message];
+    setSync('err','불러오기 실패 — '+(why||'연결되면 다시 시도해요'));
+    if(e.message==='perm')console.error('Supabase 권한 없음: supabase/migrations/002_api_grants.sql 을 SQL Editor에서 실행하세요');
   }
 }
 

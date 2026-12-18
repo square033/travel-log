@@ -36,9 +36,16 @@ create policy "mem leave"   on trip_members for delete using (user_id=auth.uid()
 
 -- 앱에서는 data / updated_at 만 바꿀 수 있어요.
 -- (멤버가 owner_id 를 자기 것으로 바꿔 여행을 가로채거나, code·join_secret 을 바꾸는 것을 막아요)
-revoke insert, update on trips from anon, authenticated;
+-- 최근 Supabase 프로젝트는 API 역할에 테이블 권한을 자동으로 주지 않아서 명시적으로 줘요.
+-- (없으면 앱에서 "permission denied for table trips" 로 불러오기가 실패해요)
+grant usage on schema public to authenticated;
+revoke all on trips, trip_members from anon;
+revoke insert, update on trips from authenticated;
+grant select, delete on trips to authenticated;
 grant insert (code, data) on trips to authenticated;
 grant update (data, updated_at) on trips to authenticated;
+grant select, delete on trip_members to authenticated;
+grant execute on function is_member(text) to authenticated;
 
 create or replace function join_trip(p_code text, p_secret text) returns boolean
 language plpgsql security definer
@@ -56,3 +63,4 @@ begin
 end; $$;
 
 revoke execute on function join_trip(text,text) from anon;
+grant execute on function join_trip(text,text) to authenticated;
